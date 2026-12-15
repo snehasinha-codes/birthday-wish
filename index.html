@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>The Birthday Ride</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <audio id="backgroundMusic" loop>
+      <source src="assets/audio/bg.wav" type="audio/wav" />
+    </audio>
+
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+      🔊 Music
+    </button>
+
+    <main id="game">
+      <!-- STOP 1: WANTED POSTER -->
+
+      <section id="stop1" class="screen active">
+        <div class="bounty-poster">
+          <h1 class="wanted-title">WANTED</h1>
+
+          <div class="poster-image">
+            <img src="assets/images/birthday-boy.jpeg" alt="The birthday boy" />
+          </div>
+
+          <p class="dead-or-alive">KISSED OR UNKISSED</p>
+
+          <h2 id="wantedName" class="wanted-name">THE BIRTHDAY BOY</h2>
+
+          <div class="bounty-section">
+            <span class="berry-symbol">฿</span>
+            <span class="bounty-amount">1,000,000,000</span>
+            <span class="berry-label">BERRIES</span>
+          </div>
+
+          <p class="poster-crime">
+            WANTED FOR THE CRIME OF BEING RIDICULOUSLY HANDSOME.
+          </p>
+
+          <div class="poster-footer">
+            <span>MARINE</span>
+            <span>HEADQUARTERS</span>
+          </div>
+        </div>
+
+        <div class="mission-intro">
+          <p>
+            A notorious pirate has gone missing. <br> Last spotted working all the time.
+          </p>
+
+          <p>Your mission: FIND THE BIRTHDAY BOY and claim the bounty!</p>
+        </div>
+
+        <button id="startMission" class="game-button">ACCEPT MISSION →</button>
+      </section>
+
+      <section id="stop2" class="screen">
+        <h1>IDENTIFY THE SUSPECT</h1>
+
+        <p class="subtitle">
+          We have a suspect. But is it really him? Answer honestly!
+        </p>
+
+        <div id="questionContainer">
+          <div class="question">
+            <p>QUESTION 1 / 5</p>
+            <h2>Are you incredibly hot?</h2>
+
+            <div class="answer-buttons">
+              <button class="game-button" data-answer="yes">YES!</button>
+
+              <button class="game-button secondary" data-answer="no">
+                NO!
+              </button>
+            </div>
+          </div>
+
+          <div class="question">
+            <p>QUESTION 2 / 5</p>
+            <h2>Do you have a gorgeous girlfriend?</h2>
+
+            <div class="answer-buttons">
+              <button class="game-button" data-answer="yes">YES!</button>
+
+              <button class="game-button secondary" data-answer="no">
+                NO!
+              </button>
+            </div>
+          </div>
+
+          <div class="question">
+            <p>QUESTION 3 / 5</p>
+            <h2>Are you awara?</h2>
+
+            <div class="answer-buttons">
+              <button class="game-button" data-answer="yes">YES!</button>
+
+              <button class="game-button secondary" data-answer="no">
+                NO!
+              </button>
+            </div>
+          </div>
+
+          <div class="question">
+            <p>QUESTION 4 / 5</p>
+            <h2>Do you want to kiss your girlfriend?</h2>
+
+            <div class="answer-buttons">
+              <button class="game-button" data-answer="yes">YES!</button>
+
+              <button class="game-button secondary" data-answer="no">
+                NO!
+              </button>
+            </div>
+          </div>
+
+          <div class="question">
+            <p>QUESTION 5 / 5</p>
+            <h2>And finally, are you the birthday boy?</h2>
+
+            <div class="answer-buttons">
+              <button class="game-button" data-answer="yes">YES!</button>
+
+              <button class="game-button secondary" data-answer="no">
+                NO!
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="questionResult" class="hidden">
+          <h2 id="resultHeading"></h2>
+
+          <p id="resultMessage"></p>
+
+          <button id="continueToWish" class="game-button">CONTINUE →</button>
+        </div>
+      </section>
+
+      <section id="stop3" class="screen">
+        <h1>MISSION ACCOMPLISHED!</h1>
+
+        <h2>THE BIRTHDAY BOY HAS BEEN FOUND! 🎂</h2>
+
+        <div class="birthday-message">
+          <p id="birthdayWish">
+            Happy Birthday baby!!!! ❤️
+            <br />
+            Here are lots of kisses for you!
+            <br />
+            💋💋💋💋💋💋💋💋
+
+            <br /><br />
+
+            May this year bring you lots of adventures,
+            <br />
+            exciting new experiences, countless trips,
+            <br />
+            and everything you've been wishing for.
+
+            <br /><br />
+
+            I hope you keep smiling, keep exploring,
+            <br />
+            keep chasing your dreams and, most importantly,
+            <br />
+            keep being the wonderful person you are. ❤️
+          </p>
+        </div>
+
+        <button id="continueToKiss" class="game-button">
+          CLAIM YOUR FINAL REWARD →
+        </button>
+      </section>
+
+      <section id="stop4" class="screen">
+        <h1>WELCOME TO KISS STATION 💋</h1>
+
+        <p class="subtitle">
+          One final challenge stands between you and your treasure.
+        </p>
+
+        <h2>SOLVE THE PUZZLE!</h2>
+
+        <div class="puzzle-instructions">
+          <p>9 pieces. One beautiful reward.</p>
+          <p>Drag and swap the pieces to complete the picture!</p>
+        </div>
+
+        <div id="puzzleContainer" class="puzzle-container">
+          <div id="puzzleBoard" class="puzzle-board">
+            <!-- JavaScript will create the 9 puzzle pieces here -->
+          </div>
+        </div>
+
+        <p id="puzzleStatus">Pieces placed correctly: 0 / 9</p>
+
+        <div id="puzzleReward" class="hidden">
+          <h2>CONGRATULATIONS!!</h2>
+
+          <p>You've won a LOTTT of kisses as a reward! 💋</p>
+
+          <button id="redeemKisses" class="game-button">
+            REDEEM YOUR TREASURE ❤️
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
